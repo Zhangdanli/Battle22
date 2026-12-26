@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">图图大作战</string>
+    <style name="TutuTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">#020610</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#16C5DA</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

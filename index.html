@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050d1a">
+<title>图图大作战</title>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/console.css">
+<link rel="stylesheet" href="src/finish.css">
+<link rel="stylesheet" href="src/hangar.css">
+<link rel="stylesheet" href="src/arcade.css">
+<link rel="stylesheet" href="src/blocks.css">
+<link rel="stylesheet" href="src/race.css">
+</head>
+<body>
+<main id="stage" aria-label="图图大作战">
+  <div id="mainView">
+  <img id="arena" alt="" src="assets/arena.png">
+  <img id="poster" alt="图图大作战" src="assets/tutu.png">
+  <canvas id="game" width="1440" height="810" aria-hidden="true"></canvas>
+  <section id="home" aria-label="主菜单">
+    <div class="main-menu">
+      <div id="currentGame" aria-live="polite"></div>
+      <button id="play" class="gold"><i data-icon="start"></i>开始游戏<b>❯❯</b></button>
+      <button id="manual" class="steel"><i data-icon="book"></i><span id="manualTitle">招式图鉴</span></button>
+    </div>
+  </section>
+  <section id="select" hidden aria-label="战前整备">
+    <header><button id="back" class="utility" aria-label="返回主菜单" data-icon="back"></button><h1>战前整备</h1><span class="ticks"></span></header>
+    <div class="versus">VS</div>
+    <div class="rules"><b>01:00</b> 破甲战 <span>›</span> 不限时决胜</div>
+    <div class="pick" id="mechPick">
+      <button data-prev aria-label="上一款机甲" data-icon="left"></button>
+      <button data-cycle aria-label="切换机甲"><span class="title"></span><small></small></button>
+      <button data-next aria-label="下一款机甲" data-icon="right"></button>
+      <div class="dots"></div>
+    </div>
+    <div class="pick foe" id="foePick">
+      <button data-prev aria-label="上一只巨兽" data-icon="left"></button>
+      <button data-cycle aria-label="切换巨兽"><span class="title"></span><small></small></button>
+      <button data-next aria-label="下一只巨兽" data-icon="right"></button>
+      <div class="dots"></div>
+    </div>
+    <button id="turnHero" class="turn" aria-label="机甲，左右拖动旋转，点按试听语音"></button>
+    <button id="turnFoe" class="turn" aria-label="巨兽，左右拖动旋转，点按试听语音"></button>
+    <span id="speakHero" class="speech" role="status"></span>
+    <span id="speakFoe" class="speech" role="status"></span>
+    <div class="turnHint"><span>左右拖动旋转 · </span>点按角色试听</div>
+    <button class="spin" id="spinHero" aria-pressed="false" aria-label="自动旋转机甲"><i data-icon="spin"></i>360°</button>
+    <button class="spin" id="spinFoe" aria-pressed="false" aria-label="自动旋转巨兽"><i data-icon="spin"></i>360°</button>
+    <div class="trials">
+      <button id="previewHero"><i data-icon="start"></i>机甲必杀</button>
+      <button id="previewFoe"><i data-icon="start"></i>巨兽绝技</button>
+    </div>
+    <div id="trialBar" hidden><strong id="trialName"></strong><button id="trialExit">结束演示</button></div>
+    <div class="bottom">
+      <div><h2><i data-icon="map"></i>作战区域</h2><div id="maps"></div></div>
+      <div><h2><i data-icon="signal"></i>战斗难度</h2><div id="modes"></div><div id="modeInfo"></div></div>
+      <button id="launch" class="gold">出 击<b>❯❯</b></button>
+    </div>
+  </section>
+  <section id="fight" hidden aria-label="战斗">
+    <div id="actions"></div>
+    <span class="speech" id="radio" role="status"></span>
+    <button id="range" aria-label="切换近战与远程"><span id="stance">远程</span><span class="pair">⇆</span><span id="change">近战</span><kbd>X</kbd></button>
+    <button class="utility" id="pause" aria-label="暂停" data-icon="pause"></button>
+  </section>
+  <nav id="tools">
+    <button class="utility" id="camera"><i data-icon="camera"></i><span>开启体感</span></button>
+    <button class="utility" id="help" aria-label="招式图鉴" data-icon="book"></button>
+    <button class="utility" id="sound" aria-label="静音" data-icon="sound"></button>
+    <button class="utility" id="full" aria-label="全屏" data-icon="full"></button>
+    <button class="utility" id="settings" aria-haspopup="dialog" aria-controls="gameSettings"><i data-icon="settings"></i>设置</button>
+  </nav>
+  <div id="sensor" hidden>
+    <canvas width="288" height="216" id="preview"></canvas>
+    <span id="track">正对镜头，双肩入镜</span>
+    <b id="gesture"></b>
+    <div class="syncTools"><button id="syncSelect"></button><button id="mirrorOnly" aria-pressed="false">只跟随</button><button id="centerSelect">校准站位</button></div>
+    <div id="coach"><div id="movesDemo">
+      <div><button id="prevMove" aria-label="上个动作" data-icon="left"></button>
+      <canvas width="424" height="288" id="trainer" aria-hidden="true"></canvas>
+      <button id="nextMove" aria-label="下个动作" data-icon="right"></button></div>
+      <strong id="task"></strong><span id="taskTip"></span></div>
+      <div id="mirrorTip" hidden>
+        <strong>自由跟随练习</strong>
+        <span>慢慢抬手、侧倾，试着蹲下</span>
+        <span>向两侧移步，看机甲同步动作</span>
+        <small>出击后恢复体感出招</small>
+      </div>
+    </div>
+  </div>
+  <section class="overlay" id="book" role="dialog" aria-label="招式图鉴" hidden>
+    <article>
+      <div class="row"><h1>招式图鉴</h1><span class="ticks"></span><button class="utility" id="close" data-icon="close" aria-label="关闭图鉴"></button></div>
+      <p>点选招式看示范，面向屏幕跟着做。左右手都能打，按 X 切换远程和近战。</p>
+      <div class="tutorial"><div id="moves"></div>
+        <div id="lesson">
+          <h2 id="lessonTitle"></h2>
+          <canvas width="694" height="486" id="example" aria-hidden="true"></canvas>
+          <b id="lessonStep"></b><span id="lessonTip"></span>
+          <div id="practice" role="status"></div>
+        </div>
+      </div>
+      <div class="note">前 1 分钟每次打空对方装甲得 1 分。之后双方回满装甲，每领先 1 分多 7% 装甲，上限 42%。决胜战没有时间限制，先击破对方装甲就赢。</div>
+    </article>
+  </section>
+  <section class="overlay" id="break" role="dialog" aria-label="暂停菜单" hidden>
+    <article class="compact">
+      <h1>战斗暂停</h1>
+      <button class="gold" id="resume">继续战斗</button>
+      <button class="steel" id="learn">招式图鉴</button>
+      <div class="syncTools"><button id="syncPause"></button><button id="centerPause">校准站位</button></div>
+      <div class="audioPair"><button class="steel" id="bgm">战斗音乐</button><button class="steel" id="voices">角色语音</button></div>
+      <button class="steel" id="audio">声音开关</button>
+      <button class="steel" id="retry">重新挑战</button>
+      <button class="steel" id="retreat">返回整备</button>
+    </article>
+  </section>
+  <section class="overlay" id="result" aria-label="结算" hidden>
+    <article>
+      <div class="rank"></div>
+      <h1></h1><p></p><div id="stats"></div>
+      <div class="choices">
+      <button class="steel" id="reselect">更换配置</button><button class="gold" id="again">再战一次</button>
+      <button class="steel" id="next">下一对手</button>
+      </div>
+    </article>
+  </section>
+  <button id="stopCam" class="utility" hidden><i data-icon="camera"></i>关闭体感</button>
+  </div>
+  <section id="gameSettings" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <article>
+      <div class="row"><i data-icon="settings"></i><h1 id="settingsTitle">游戏设置</h1><span class="ticks"></span>
+        <button class="utility" id="settingsClose" aria-label="关闭设置" data-icon="close"></button>
+      </div>
+      <h2>切换游戏</h2>
+      <div id="gameList"></div>
+      <div class="options">
+        <button id="optSound"><i data-icon="sound"></i>游戏声音<span></span></button>
+        <button id="optMusic"><i data-icon="music"></i>背景音乐<span></span></button>
+      </div>
+    </article>
+  </section>
+  <section id="blocks" aria-label="俄罗斯方块 · 星能挑战" hidden>
+    <div class="blockTop">
+      <button id="blockBack" aria-label="返回首页"><i data-icon="back"></i>首页</button>
+      <div>
+        <button id="blockPause" aria-label="暂停" data-icon="pause"></button>
+        <button id="blockHelp" aria-label="玩法说明" data-icon="book"></button>
+        <button id="blockSound" aria-label="静音" data-icon="sound"></button>
+        <button id="blockFull" aria-label="全屏" data-icon="full"></button>
+      </div>
+    </div>
+    <div class="blockLeft">
+      <h1><canvas width="124" height="124" id="blockLogo"></canvas>俄罗斯方块</h1>
+      <div class="cloudPanel blockStats">
+        <div class="scoreHead">得分<span><i data-icon="cup"></i>最高 <strong id="blockBest">0</strong></span></div>
+        <div id="blockScore">0</div>
+        <div class="statLine"><span>消行<b id="blockLines">0</b></span><span>等级<b id="blockLevel">1</b></span></div>
+        <div class="chargeHead"><i data-icon="star"></i>星能<span id="blockCharge"></span></div>
+        <div class="starHint">每消 4 行，额外清空最底一行</div>
+      </div>
+      <div class="cloudPanel nextPanel">
+        <h2>接下来</h2><canvas id="blockNext" width="560" height="194" aria-label="后续两块"></canvas>
+      </div>
+    </div>
+    <div id="boardWrap">
+      <canvas id="blockBoard" width="900" height="1440" aria-label="10 列 16 行的方块棋盘"></canvas>
+      <div id="blockNotice" role="status" hidden></div>
+      <div id="blockSheet" role="group" aria-labelledby="sheetTitle">
+        <h2 id="sheetTitle"></h2>
+        <div id="sheetDetail"></div>
+        <div id="sheetButtons"></div>
+      </div>
+    </div>
+    <div class="blockRight">
+      <div class="cloudPanel blockCoach">
+        <div class="camHead"><h2 id="coachTitle">体感示范</h2><button id="blockCamera"></button></div>
+        <div class="coachWindow">
+          <canvas id="blockTrainer" width="560" height="400"></canvas>
+          <canvas id="blockPreview" width="384" height="288" hidden></canvas>
+          <div id="blockGauge" hidden><b></b></div>
+          <div id="blockMeter" hidden></div>
+        </div>
+        <div class="poseHint"><span id="blockHint" role="status"></span><button id="blockCenter" hidden>校准</button></div>
+        <div id="blockSensitivity" hidden role="group" aria-label="体感灵敏度">
+          灵敏度<button data-gain="0.78">低</button><button data-gain="1">中</button><button data-gain="1.27">高</button>
+        </div>
+        <div class="gestureList">
+          <div data-gesture="move"><i data-icon="sides"></i>向左或右伸手<b>移动</b></div>
+          <div data-gesture="rotate"><i data-icon="turn"></i>举起一只手<b>旋转</b></div>
+          <div data-gesture="drop"><i data-icon="drop"></i>胸前合掌<b>直落</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="blockPad" aria-label="方向和动作">
+      <div>
+        <button data-op="left" aria-label="左移" data-icon="arrowLeft"></button>
+        <button data-op="right" aria-label="右移" data-icon="arrowRight"></button>
+      </div>
+      <div>
+        <button data-op="rotate" aria-label="旋转"><i data-icon="turn"></i><kbd>↑</kbd></button>
+        <button data-op="soft" aria-label="加速下落"><i data-icon="down"></i><kbd>↓</kbd></button>
+        <button data-op="drop" aria-label="直接落下"><i data-icon="drop"></i><kbd>空格</kbd></button>
+      </div>
+    </div>
+  </section>
+  <section id="race" aria-label="体感跑酷" hidden>
+    <canvas id="raceTrack" width="1440" height="810" aria-label="跑酷赛道"></canvas>
+    <div id="raceHUD" hidden>
+      <div class="raceLane blue">
+        <div class="raceScore"><b>1P</b><span>蓝兔</span><i data-icon="star"></i><strong>0</strong><small>0 米</small></div>
+        <div class="raceBar"><b></b></div>
+        <div class="raceCue" role="status"></div>
+      </div>
+      <div id="raceClock"><small>800 米</small><b>00.00</b></div>
+      <div class="raceLane orange">
+        <div class="raceScore"><b>2P</b><span>橘狐</span><i data-icon="star"></i><strong>0</strong><small>0 米</small></div>
+        <div class="raceBar"><b></b></div>
+        <div class="raceCue" role="status"></div>
+      </div>
+      <div class="racePad blue" role="group" aria-label="左道蓝兔">
+        <button data-move="jump"><i data-icon="down"></i>举手跳<kbd>W</kbd></button>
+        <button data-move="slide"><i data-icon="down"></i>下蹲<kbd>S</kbd></button>
+      </div>
+      <div class="racePad orange" role="group" aria-label="右道橘狐">
+        <button data-move="jump"><i data-icon="down"></i>举手跳<kbd>↑</kbd></button>
+        <button data-move="slide"><i data-icon="down"></i>下蹲<kbd>↓</kbd></button>
+      </div>
+      <div id="raceCount" hidden></div>
+    </div>
+    <div id="raceSheet" role="group" aria-labelledby="raceTitle">
+      <h2 id="raceTitle"></h2>
+      <div id="raceSetup" hidden>
+        <div id="raceMode" role="group" aria-label="选择人数">
+          <button data-players="1"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="6"/><path d="M5 28v-3a11 8 0 0 1 22 0v3z"/></svg>单人挑战</button>
+          <button data-players="2"><svg viewBox="0 0 36 32" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M1 28v-3a11 8 0 0 1 22 0v3zM21 18q4.5 2 4.5 7v3H35v-3q0-9-14-7Z"/><circle cx="26" cy="11" r="5"/></svg>双人竞速</button>
+        </div>
+        <div id="raceLength" role="group" aria-label="选择赛程">
+          <button data-length="400">400 米<small>约 45 秒</small></button>
+          <button data-length="800">800 米<small>约 1 分半</small></button>
+          <button data-length="1200">1200 米<small>约 2 分半</small></button>
+        </div>
+      </div>
+      <div id="raceText" role="status"></div>
+      <div id="raceGuide" hidden>
+        <div><canvas width="300" height="196"></canvas>举手跳跃</div>
+        <div><canvas width="300" height="196"></canvas>下蹲通过</div>
+      </div>
+      <div id="raceLoot" hidden></div>
+      <div id="raceAlign" hidden>
+        <div class="blue">1P <span></span></div><div class="orange">2P <span></span></div>
+      </div>
+      <div id="raceResults" hidden></div>
+      <div id="raceButtons"></div>
+    </div>
+    <div id="raceMirror" hidden>
+      <canvas id="racePreview" width="544" height="408" aria-label="体感镜像"></canvas>
+      <button id="raceCenter">重新校准</button>
+    </div>
+    <div class="raceTop">
+      <button id="raceBack" aria-label="返回首页"><i data-icon="back"></i>首页</button>
+      <button id="racePause" data-icon="pause" aria-label="暂停"></button>
+      <button id="raceHelp" data-icon="book" aria-label="玩法说明"></button>
+      <button id="raceSound" data-icon="sound" aria-label="静音"></button>
+      <button id="raceFull" data-icon="full" aria-label="全屏"></button>
+    </div>
+  </section>
+  <div id="toast" role="status" hidden></div>
+</main>
+<div id="rotate">横屏体验更佳</div>
+<script src="vendor/three.min.js"></script>
+<script src="src/hero3d.js"></script><script src="src/monster3d.js"></script><script src="src/scenery.js"></script><script src="src/rigs.js"></script>
+<script src="src/hero.js"></script><script src="src/monsters.js"></script>
+<script src="src/sound.js"></script><script src="src/motion.js"></script>
+<script src="src/follow.js"></script><script src="src/battle.js"></script><script src="src/duel.js"></script><script src="src/spectacle.js"></script><script src="src/beastfx.js"></script><script src="src/arsenal.js"></script><script src="src/render.js"></script><script src="src/hud.js"></script><script src="src/orbit.js"></script><script src="src/icons.js"></script><script src="src/finish.js"></script><script src="src/showcase.js"></script><script src="src/finisher.js"></script><script src="src/coach.js"></script><script src="src/lines.js"></script><script src="src/dialogue.js"></script>
+<script src="src/arcade.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/blockEngine.js"></script>
+<script src="src/blockMotion.js"></script>
+<script src="src/blockAudio.js"></script>
+<script src="src/blockCoach.js"></script>
+<script src="src/blockArt.js"></script>
+<script src="src/blocks.js"></script>
+<script src="src/raceEngine.js"></script>
+<script src="src/raceMotion.js"></script>
+<script src="src/raceRunners.js"></script>
+<script src="src/raceArt.js"></script>
+<script src="src/race.js"></script>
+<script>Arcade.init()</script>
+</body>
+</html>

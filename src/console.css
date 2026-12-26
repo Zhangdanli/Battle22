@@ -1,0 +1,128 @@
+/* The central instrument bay in hud.js is 212px wide. */
+#fight #pause{
+  top:10px;left:623px;width:50px;min-width:0;height:47px;padding:0;
+  color:#deffff;background:linear-gradient(#20547a82,#052850a6);
+  border:1px solid #6adeff90;box-shadow:inset 0 0 13px #1788c83b;border-radius:6px
+}
+#pause svg{width:23px;height:23px;filter:drop-shadow(0 0 4px #18cbff)}
+/* Two mirrored arcs measured from the bottom corners of the battle view.
+   The inner controls sit under the thumbs. The centre stays clear for the camera. */
+#stage.playing{height:var(--fight-height,810px)}
+#fight{isolation:isolate}
+#actions{
+  position:absolute;inset:auto 0 0;height:370px;pointer-events:none;
+  background:radial-gradient(ellipse 290px 260px at 100px 100%,#020919d9,transparent),
+             radial-gradient(ellipse 290px 260px at calc(100% - 100px) 100%,#020919d9,transparent)
+}
+#actions:before,#actions:after{
+  content:'';position:absolute;bottom:0;width:340px;height:330px;
+  background:radial-gradient(circle at 100px 222px,transparent 152px,#84eaff4d 153px,transparent 155px,
+    #09234399 166px,#78dfffaa 169px,#0c3b5d99 171px,transparent 193px);
+  clip-path:inset(0 0 22% 14%)
+}
+#actions:before{left:0}
+#actions:after{right:0;transform:scaleX(-1)}
+#shield,#super{--offset:82px;--lift:276px}
+#jump,#charge{--offset:219px;--lift:236px}
+#dash,#punch{--offset:270px;--lift:100px}
+#shoot{--offset:100px;--lift:108px;--size:116px}
+#shield,#jump,#dash{left:var(--inset)}
+#shoot,#punch,#charge,#super{right:var(--inset)}
+.skill{
+  --size:86px;--inset:calc(var(--offset) - var(--size)/2 - 8px);
+  position:absolute;bottom:calc(var(--lift) - var(--size)/2 - 32px);z-index:1;
+  width:calc(var(--size) + 16px);height:calc(var(--size) + 40px);padding-top:8px;
+  pointer-events:auto;flex-direction:column;justify-content:flex-start;gap:8px;border-radius:38%;
+  --dark:color-mix(in srgb,var(--tone) 38%,#00132c);
+  --haze:color-mix(in srgb,var(--tone) 38%,transparent);
+  --bright:color-mix(in srgb,var(--tone) 52%,white);font-weight:900
+}
+.skill>*{pointer-events:none}
+.skill span{
+  line-height:24px;font-size:20px;letter-spacing:2px;color:#f4fcff;
+  text-shadow:0 2px 2px #000,0 0 5px #000,0 0 8px #001125;transform:skewX(-8deg)
+}
+.dial{
+  width:var(--size);height:var(--size);flex:none;border-radius:50%;position:relative;isolation:isolate;
+  background:conic-gradient(from 36deg,#08192a,#629bc0,#142840,#83abcd,#102742,#061226,#699cc8,#08192a);
+  box-shadow:0 3px 0 #020c1e,0 3px 0 1px #335672,0 0 0 3px #030d1c,0 0 12px 3px var(--haze);
+  transition:transform .14s,box-shadow .18s
+}
+.cool,.dial em,.dial s,.dial:before,.dial:after,.core,.core:before,.core:after{position:absolute;border-radius:50%;content:''}
+.dial:before{inset:2px;background:#030c18}
+.cool{inset:3px;background:conic-gradient(from -35deg,var(--tone),var(--bright) var(--fill,360deg),#294258 var(--fill,360deg));filter:drop-shadow(0 0 3px var(--tone))}
+.core{
+  inset:6px;background:radial-gradient(ellipse at 47% 95%,var(--haze),transparent 58%),linear-gradient(156deg,var(--dark),#020a1c 64%);
+  border:2px solid #020b1b;box-shadow:inset 0 0 3px var(--tone),inset 0 -4px 12px var(--haze);display:grid;place-items:center;overflow:hidden
+}
+.core:after{top:2%;left:12%;width:76%;height:39%;background:linear-gradient(#ffffff36,transparent 93%);transform:rotate(-11deg)}
+.core:before{inset:2px;background:repeating-conic-gradient(transparent 0deg 5deg,var(--haze) 6deg 7deg);mask:radial-gradient(transparent 62%,black 64%)}
+.dial em{
+  inset:-6px;z-index:-1;background:repeating-conic-gradient(from 13deg,var(--bright) 0deg 18deg,transparent 19deg 26deg,var(--tone) 27deg 67deg,transparent 68deg 90deg);
+  mask:radial-gradient(transparent 65%,black 66% 69%,transparent 70%);animation:rotor 14s linear infinite
+}
+.dial s{inset:-1px;z-index:1;animation:rotor 6s linear infinite reverse}
+.dial s:before{content:'';position:absolute;top:4px;left:42%;width:15%;height:2px;border-radius:100%;background:white;box-shadow:0 0 4px white,0 0 7px 2px var(--tone)}
+.skill:nth-child(even) .dial s{animation-duration:8s;animation-direction:normal}
+.skill:nth-child(odd) .dial em{animation-duration:11s;animation-direction:reverse}
+.skill i{height:78%;width:78%;color:var(--bright);filter:drop-shadow(0 0 4px var(--tone)) drop-shadow(0 2px 3px #000)}
+.skill i svg{width:100%;height:100%}
+.skill kbd,.skill code,#range kbd{position:absolute;display:grid;place-items:center;color:#eaffff}
+.skill kbd,.skill code{z-index:4}
+.skill kbd,#range kbd{
+  right:-6px;top:0;border-radius:5px;width:26px;
+  transform:skew(-7deg);font:bold 16px/1 Arial;color:var(--bright);
+  height:23px;border:1px solid var(--tone);background:linear-gradient(#17324e,#071527);box-shadow:0 2px 0 #0009
+}
+.skill code{inset:0;font:italic 900 24px/1 Arial;text-shadow:1px 2px 5px #020715}
+.skill.cold .core:after{inset:0;width:100%;height:100%;background:#020e21a6}
+.skill.cold i{opacity:.44}
+@media (hover:hover){.skill:hover .dial{transform:scale(1.045)}}
+.skill.lit .dial{animation:beat .85s infinite alternate ease-in-out}
+.skill.lit .core{background:radial-gradient(var(--dark),#062347);box-shadow:inset 0 0 18px var(--tone)}
+.skill.lit .dial em{inset:-8px;animation-duration:2s}
+.skill.lit .dial s{animation-duration:1.2s}
+.skill.fired .dial,.skill:active .dial{transform:scale(.94);filter:brightness(1.5)}
+.skill.fired .dial:after{inset:-4px;box-shadow:0 0 0 2px var(--tone);animation:pulseOut .3s ease-out both}
+#punch{--size:92px;--tone:#ff6621!important}
+#punch code,#super code{
+  inset:auto auto -5px 50%;transform:translateX(-50%);border-radius:4px;background:#160e09ed;
+  border:1px solid var(--tone);padding:0 6px 1px;font:italic 900 15px/1.1 Arial;color:var(--bright);white-space:nowrap
+}
+#punch code{font-size:21px;line-height:17px}
+#punch i,#super i{transform:translateY(-4px)}
+#super{--size:96px;--tone:#ffb725!important}
+#super .core{background:radial-gradient(#ce6c04,#572507 59%,#1d1007);border:2px solid #170e05}
+#super .dial{box-shadow:0 0 0 2px #613214,0 0 21px #ff840892}
+#super .dial em{background:repeating-conic-gradient(#fee5b7 0deg 4deg,transparent 5deg 7.5deg);inset:-8px}
+#super.lit .core{background:radial-gradient(#fff1ab,#f1910f 47%,#742705)}
+#super.lit i{color:white;animation:rotor 12s linear infinite}
+#super span{color:#ffe89f}
+#range{
+  --tone:#6ceaff;--bright:var(--tone);position:absolute;left:42px;bottom:50px;
+  width:116px;height:116px;flex-direction:column;gap:2px;border-radius:50%;
+  color:#c5dbf1;font-size:19px;border:2px solid var(--tone);
+  background:radial-gradient(circle at 50% 100%,#134467,#04142aea 62%,#0e3552);
+  box-shadow:0 0 0 4px #020d20,0 0 0 6px #94c9df8a,inset 0 0 18px #2da9ed8c,0 0 24px #071324
+}
+#stance{font-size:26px;font-weight:900;color:var(--tone);filter:drop-shadow(0 0 6px #178aff)}
+.close #range{--tone:#ff9a53}
+.close #stance{filter:drop-shadow(0 0 6px #ef632a)}
+#range .pair{font-weight:500;font-size:23px;line-height:1;color:var(--tone)}
+#range kbd{right:-1px}
+#range:after{content:'切换';position:absolute;top:calc(100% + 10px);font-size:20px;font-style:italic;letter-spacing:2px;color:#fff;text-shadow:0 2px 4px #000}
+#stage.tracking.playing #sensor{
+  left:630px;width:180px;height:136px;bottom:12px;overflow:hidden;
+  border-radius:6px;background:#020f20;box-shadow:0 0 12px #0e8edd55
+}
+#stage.tracking.playing #track{
+  position:absolute;left:0;right:0;bottom:0;font-size:13px;line-height:18px;
+  background:#030c1bd4;white-space:nowrap;letter-spacing:-.5px
+}
+#stage.tracking.playing #gesture:not(:empty){
+  top:1px;max-width:178px;line-height:18px;padding:2px 3px;
+  font-size:14px;color:#ffde79;word-break:keep-all;overflow-wrap:anywhere
+}
+@keyframes rotor{to{transform:rotate(360deg)}}
+@keyframes pulseOut{from{scale:.96;opacity:.9}to{scale:1.32;opacity:0}}
+@keyframes beat{0%{box-shadow:0 0 13px var(--tone)}100%{box-shadow:0 0 23px 4px var(--tone),inset 0 0 15px var(--tone)}}

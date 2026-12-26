@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+/实机截图/
+/*.mp4
+/*试听.mp3
+/*试听.wav

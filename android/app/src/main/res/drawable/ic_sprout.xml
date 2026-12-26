@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The silhouette stays within the adaptive icon's central safe circle. -->
+    <group android:pivotX="54" android:pivotY="54" android:rotation="-6">
+        <path android:fillColor="#16063578"
+            android:pathData="M27,62 C27,47 36,42 54,42 C72,42 81,47 81,62 C81,77 72,82 54,82 C36,82 27,77 27,62 Z"/>
+        <!-- Twin leaves -->
+        <path android:fillColor="#017C74"
+            android:pathData="M52,40 C44,39 38,34 38,26 Q38,24 40,24 C49,24 53,27 54,31 C56,26 62,23 68,23 Q70,23 70,25 C69,33 65,39 55,40 Z"/>
+        <path android:fillColor="#B6F448"
+            android:pathData="M53,38 Q40,36 40,26 Q53,26 53,38 Z"/>
+        <path android:fillColor="#54CE37"
+            android:pathData="M53,38 Q43,36 41,28 Q48,34 53,34 Z"/>
+        <path android:fillColor="#70F052"
+            android:pathData="M55,38 Q54,26 68,25 Q67,37 55,38 Z"/>
+        <path android:fillColor="#14C182"
+            android:pathData="M55,38 Q65,34 68,26 Q67,37 55,38 Z"/>
+        <path android:strokeColor="#DEFFA1" android:strokeWidth="1.7" android:strokeLineCap="round"
+            android:pathData="M58,33 Q60,29 64,28 M44,28 Q46,28 48,30"/>
+        <!-- Ear covers and pearl shell -->
+        <path android:fillColor="#1CD9FD" android:strokeColor="#1257A9" android:strokeWidth="1.8"
+            android:pathData="M29,52 H79 Q85,52 85,60 Q85,68 79,68 H29 Q23,68 23,60 Q23,52 29,52 Z"/>
+        <path android:fillColor="#248AE1"
+            android:pathData="M24,60 Q26,64 29,63 H79 Q82,64 84,60 Q84,67 79,67 H29 Q24,67 24,60 Z"/>
+        <path android:fillColor="#B1D6FF" android:strokeColor="#144997" android:strokeWidth="1.8"
+            android:pathData="M27,58 C27,41 36,36 54,36 C72,36 81,41 81,58 C81,74 72,79 54,79 C36,79 27,74 27,58 Z"/>
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M28,56 C28,42 37,37 54,37 C71,37 80,42 80,56 C80,71 72,76 54,76 C36,76 28,71 28,56 Z"/>
+        <!-- Visor, reflection, eyes and smile -->
+        <path android:fillColor="#082B64" android:strokeColor="#7EBAFC" android:strokeWidth="1.5"
+            android:pathData="M31,58 C31,46 40,43 54,43 C68,43 77,46 77,58 C77,70 68,73 54,73 C40,73 31,70 31,58 Z"/>
+        <path android:fillColor="#1A4A8A"
+            android:pathData="M33,56 Q34,43 59,45 Q50,49 33,56 Z"/>
+        <path android:strokeColor="#51F9FF" android:strokeWidth="3.2" android:strokeLineCap="round"
+            android:pathData="M39,57 Q40,53 43.5,53 Q47,53 48,57 M60,57 Q61,53 64.5,53 Q68,53 69,57"/>
+        <path android:strokeColor="#FF91AE" android:strokeWidth="3" android:strokeLineCap="round"
+            android:pathData="M38,61.5 h3 M67,61.5 h3"/>
+        <path android:strokeColor="#82FDFF" android:strokeWidth="2.5" android:strokeLineCap="round"
+            android:pathData="M50,62 Q54,67 58,62"/>
+    </group>
+</vector>

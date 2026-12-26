@@ -1,0 +1,15 @@
+/* Android owns immersive mode. Leave system gestures available at the edge. */
+#full,#blockFull,#raceFull{display:none!important}
+html,body{-webkit-text-size-adjust:100%;width:100%;height:100%}
+.tabletError{position:fixed;inset:0;display:grid;place-content:center;z-index:20;background:#041936;color:white;padding:40px}
+@supports not (color:color-mix(in srgb, red, blue)) {
+  .skill{--dark:#15344e;--haze:#238bcd55;--bright:var(--tone)}
+  .dots button{background:#103253}
+}
+.versus{-webkit-background-clip:text}
+.ticks{-webkit-mask:linear-gradient(90deg,black,transparent)}
+.core:before{-webkit-mask:radial-gradient(transparent 62%,black 64%)}
+.dial em{-webkit-mask:radial-gradient(transparent 65%,black 66% 69%,transparent 70%)}
+@supports not (translate:-50% -50%) {
+  #blockNotice{transform:translate(-50%,-50%);animation:none}
+}

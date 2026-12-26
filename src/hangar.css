@@ -1,0 +1,71 @@
+/* The two gallery controls sit outside the silhouettes. */
+#tools,header{top:13px;gap:11px}
+#tools .utility,header .utility{height:44px;min-width:47px;padding:0 11px;font-size:19px}
+#tools svg,header svg{width:24px;height:24px}
+header h1{font-size:29px}
+header .ticks{height:19px;width:44px}
+.main-menu{width:383px;left:122px;gap:18px;top:480px}
+.main-menu .gold{height:80px;font-size:34px}
+.main-menu .steel{height:66px;font-size:26px}
+.rules{top:19px;font-size:18px}
+.rules b{font-size:20px}
+#select{background:linear-gradient(#06101ce6,transparent 12%,transparent 63%,#030c1acc 80%)}
+.versus{top:242px;font-size:96px}
+.turn{position:absolute;top:62px;left:8px;width:553px;height:476px;cursor:grab;touch-action:none}
+.turn:active{cursor:grabbing;transform:none}
+#turnFoe{left:auto;right:8px}
+.turnHint{position:absolute;top:358px;width:100%;font-size:17px;text-align:center;pointer-events:none;text-shadow:0 1px 3px #000,0 1px 7px #000,0 0 12px #00172a;letter-spacing:1px}
+.spin{position:absolute;top:488px;left:38px;height:40px;width:95px;gap:7px;color:#e2f8ff;font-size:17px;letter-spacing:1px;border-radius:20px;background:#011228ae;border:1px solid #92d9fa7a}
+.spin i{width:25px;height:25px;color:#92eaff}
+#spinFoe{right:38px;left:auto}
+.spin[aria-pressed=true]{color:#8af8ff;box-shadow:0 0 13px #4ab6ff80 inset;border-color:#7dedff}
+.tracking .turnHint,.flat .turnHint span,.flat .spin{display:none}
+.flat .turn{cursor:pointer}
+/* Plain speech text only. All positioning comes from the head sockets. */
+.speech{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;opacity:0;
+  color:white;font-size:17px;line-height:23px;letter-spacing:.6px;font-weight:800;
+  text-shadow:0 1px 2px #010814,0 0 4px #010919,0 0 8px #000,0 0 13px var(--tint);
+  -webkit-text-stroke:2px #020921b8;paint-order:stroke fill;transition:opacity .18s}
+.speech.speaking{opacity:1}
+.pick{height:56px;top:541px;background:linear-gradient(90deg,transparent,#05152df5 15% 85%,transparent)}
+.pick .title{font-size:26px;line-height:28px}
+.pick small{font-size:17px;text-shadow:0 1px 3px #000}
+.pick [data-prev],.pick [data-next]{height:55px;width:56px}
+.pick [data-cycle]:before{display:none}
+.dots{bottom:-64px;gap:8px}
+.dots button{width:72px;height:55px;overflow:hidden;padding:0;background:radial-gradient(ellipse at 50% 83%,color-mix(in srgb,var(--tint) 42%,#04182a),#031226);border:1px solid #5e7d99;transform:skew(-7deg);filter:brightness(.81)}
+.dots button img{width:59px;height:59px;object-fit:contain;transform:skew(7deg);pointer-events:none}
+.dots button:hover{filter:brightness(1.2)}
+.dots button:after{display:none}
+.dots button[aria-pressed=true]{border:2px solid var(--tint);filter:none;box-shadow:inset 0 -4px var(--tint),0 0 12px color-mix(in srgb,var(--tint) 54%,transparent)}
+.dots button[aria-pressed=true]:after{display:block;position:absolute;right:0;bottom:0;background:var(--tint);height:12px;width:12px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.bottom{padding:0 32px;height:134px}
+#maps{gap:8px}
+#maps button{width:122px;height:80px;font-size:18px}
+#modes button{width:102px;height:46px;font-size:20px}
+#launch{width:216px;height:76px;font-size:33px}
+#modeInfo{font-size:17px;margin-top:6px}
+.audioPair{display:flex;gap:12px}
+.audioPair button{flex:1;font-size:23px}
+.bottom h2{font-size:19px;margin-bottom:7px}
+.bottom h2 i,.bottom h2 svg{width:22px;height:22px}
+.pick [data-cycle]{gap:1px}
+.pick .title{display:flex;align-items:center;gap:14px}
+.pick .title:after{content:attr(data-special);font:800 16px/23px "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px;
+  border-left:2px solid var(--accent);padding-left:11px;color:#e3f5ff}
+#super{--tone:var(--signature,#ffb725)!important}
+#super .core{background:radial-gradient(var(--dark),#061d33 68%,#040e20)}
+#super .dial{box-shadow:0 0 0 2px var(--dark),0 0 20px var(--haze)}
+#super .dial em{background:repeating-conic-gradient(var(--bright) 0deg 4deg,transparent 5deg 7.5deg)}
+#super.lit .core{background:radial-gradient(var(--tone),var(--dark) 50%,#062347)}
+#super.lit i{animation:none}
+#super span{color:var(--bright)}
+.trials{display:flex;position:absolute;top:604px;left:50%;transform:translateX(-50%);gap:12px}
+.trials button,#trialExit{height:51px;background:linear-gradient(#0c2d47ed,#020e20eb);color:#cefaff;font-size:18px;gap:7px;border:1px solid #73ddffa6;border-radius:5px;padding:0 14px;box-shadow:inset 0 0 18px #37cdff26}
+.trials button:last-child{color:#ffe2cb;border-color:#ffb57492;box-shadow:inset 0 0 18px #ff862822}
+.trials i,.trials svg{width:16px;height:16px}
+.tracking .trials,.trial #tools,.trial #select> :not(#trialBar,.speech){display:none}
+.trial #select{background:none}
+#trialBar{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:24px;align-items:center;
+  background:linear-gradient(90deg,transparent,#000e20dd 16% 84%,transparent);padding:14px 90px;text-shadow:0 2px 5px #001222}
+#trialExit{height:42px}

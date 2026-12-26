@@ -1,0 +1,19 @@
+MediaPipe Tasks Vision JS v0.10.18 by the MediaPipe Authors
+Apache License 2.0 (see LICENSE.txt).
+https://github.com/google-ai-edge/mediapipe
+https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.18.tgz
+SHA-256 d283ade293c9a3eb86afd362ac2558d3efc25e0d43ca1f5f32a04d80dbe36776
+
+MediaPipe Pose Landmarker Lite, float16 model v1 by Google
+https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+SHA-256 59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a
+
+Local packaging via pack.mjs wraps vision_bundle.cjs (omitting the source map comment) 
+and the WebAssembly SIMD loader in a JavaScript function. WASM and model bytes are
+embedded as base64 so the game can run without network access, including from file://.
+No model weights were modified.
+
+Three.js 0.160.1, Three.js Authors, MIT license (THREE-LICENSE.txt).
+https://registry.npmjs.org/three/-/three-0.160.1.tgz
+Unmodified build/three.min.js included for offline rendering.

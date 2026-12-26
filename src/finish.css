@@ -1,0 +1,75 @@
+#result {
+  --fin-bright:#ffe5a4;
+  --fin-rule:#ffc96b91;
+  --fin-haze:#f06d001a;
+  --fin-top:#07132b88;
+  background:linear-gradient(180deg,#02071ad6,var(--fin-top) 27%,#040c20be 52%,#050d21f4 74%,#020612fa);
+  backdrop-filter:blur(8px) saturate(.66);
+  isolation:isolate;
+}
+#result[data-outcome="loss"] {
+  --fin-bright:#e0eaff;
+  --fin-rule:#80add483;
+  --fin-haze:#4262a622;
+  --fin-top:#1b0c25af;
+}
+#result>.finish-art {
+  pointer-events:none;position:absolute;inset:0;width:100%;height:100%;
+}
+#result article {
+  position:relative;width:1200px;height:810px;padding:0;
+  border:none;clip-path:none;background:none;box-shadow:none;
+}
+#result h1 {
+  position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);
+}
+#result .rank {
+  position:absolute;left:50%;top:51px;width:120px;height:80px;margin-left:-60px;
+  color:#fffdf2;font:italic 1000 51px/80px Arial,sans-serif;
+  text-shadow:0 3px 0 #9a4205,0 0 12px #ff791b,2px 4px 8px #200c06;
+  letter-spacing:-3px;padding-right:5px;
+}
+#result .rank:empty {display:none}
+#result p {
+  position:absolute;top:455px;width:100%;margin:0;line-height:46px;
+  font-weight:700;font-size:26px;letter-spacing:2px;color:var(--fin-bright);
+  text-shadow:0 2px 7px #000;
+}
+#result #stats {
+  position:absolute;top:524px;left:50%;width:1120px;transform:translateX(-50%);
+  padding:12px 24px 15px;margin:0;border:none;justify-content:center;
+  background:linear-gradient(90deg,transparent,var(--fin-haze) 18% 82%,transparent);
+  font-variant-numeric:tabular-nums;
+}
+#result #stats::before,#result #stats::after {
+  content:"";position:absolute;left:0;right:0;height:1px;top:0;
+  background:linear-gradient(90deg,transparent,var(--fin-rule) 20%,var(--fin-bright) 50%,var(--fin-rule) 80%,transparent);
+}
+#result #stats::after {top:auto;bottom:0;opacity:.56}
+#result #stats div {
+  position:relative;flex:1;color:#bfd0e5;font-size:20px;letter-spacing:3px;line-height:29px;
+}
+#result #stats div+div::before {
+  content:"";position:absolute;top:8%;left:0;height:84%;width:1px;
+  background:linear-gradient(transparent,var(--fin-rule),transparent);transform:skewX(-11deg);
+}
+#result #stats strong {
+  line-height:56px;font:italic 900 42px/56px Arial,sans-serif;
+  color:#fff;letter-spacing:0;text-shadow:0 2px 4px #0008;
+}
+#result .choices {
+  position:absolute;top:684px;left:0;width:100%;gap:30px;margin:0;justify-content:center;
+}
+#result .choices button {height:70px;width:244px;letter-spacing:4px}
+#result .choices .gold {width:288px;height:80px;font-size:29px}
+#result:not([hidden]) .rank {animation:fin-rank .34s .31s cubic-bezier(.12,.72,.22,1.2) both}
+#result:not([hidden]) p,#result:not([hidden]) #stats,#result:not([hidden]) .choices {
+  animation:fin-rise .38s .52s cubic-bezier(.13,.71,.18,1) both;
+}
+#result:not([hidden]) #stats {animation-delay:.60s}
+#result:not([hidden]) .choices {animation-delay:.68s}
+@keyframes fin-rise {from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes fin-rank {from{opacity:0;scale:1.7}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce) {
+  #result * {animation:none!important;transition:none!important}
+}

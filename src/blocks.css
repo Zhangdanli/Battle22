@@ -1,0 +1,98 @@
+/* The puzzle keeps the same logical stage size as the rest of the arcade. */
+#blocks{
+  --blue:#147abc;--ink:#1b4769;--soft:#4e7088;--glass:#ffffffec;--aqua:#008b91;
+  --shade:0 8px 0 #4e9bba1a,0 15px 44px #4579a823;
+  color:var(--ink);background:#b0eeff center / cover;font-weight:600;font-variant-numeric:tabular-nums
+}
+#blocks h1,#blocks h2{letter-spacing:1px;font-style:normal;margin:0}
+#blocks h2{font-size:23px;line-height:32px}
+#blocks button{border-radius:17px;gap:8px;letter-spacing:.5px;font-weight:800;transition:transform .16s,box-shadow .16s,background .16s}
+#blocks button:hover{filter:none;transform:translateY(-2px)}
+#blocks button:active,#blocks button.pressing{transform:translateY(3px);box-shadow:none;filter:saturate(1.3)}
+#blocks button:focus-visible{outline:3px solid #143e70;outline-offset:4px;filter:none}
+#blocks button:disabled{cursor:default;transform:none;filter:none}
+#blocks svg{stroke-width:2.25}
+#blocks .blockTop{position:absolute;inset:24px 43px auto;display:flex;justify-content:space-between}
+.blockTop>div,.blockPad>div{display:flex;gap:13px}
+#blocks .blockTop button{height:53px;min-width:53px;background:var(--glass);box-shadow:0 4px 0 #68a6bc47;border:2px solid #fff;font-size:20px}
+#blocks .blockTop button:hover{background:#fff}
+#blocks #blockBack{padding-inline:18px 20px}
+.blockTop svg,.blockTop i{width:24px;height:24px}
+.blockLeft,.blockRight{position:absolute;width:326px;top:105px;left:114px}
+.blockRight{left:1000px}
+#blocks .blockLeft h1{display:flex;align-items:center;justify-content:center;gap:13px;color:#195b88;letter-spacing:2px;font-size:41px;line-height:57px;text-shadow:0 3px #fff}
+#blockLogo{width:52px;height:52px;transform:rotate(-9deg)}
+#blocks .cloudPanel,#boardWrap{border-radius:28px;border:3px solid white;background:var(--glass);box-shadow:var(--shade)}
+.blockStats{margin-top:15px;padding:17px 23px}
+.scoreHead,.statLine,.statLine span,.chargeHead,.camHead,.scoreHead span,.poseHint,.gestureList>div{display:flex;align-items:center;justify-content:space-between}
+.scoreHead,.chargeHead{font-size:22px;line-height:30px;font-weight:800}
+.scoreHead span{font-size:18px;color:var(--soft);gap:6px}
+.scoreHead i,.scoreHead svg,.chargeHead i,.chargeHead svg{width:22px;height:22px;color:#ed9d1b}
+#blockScore{font:800 54px/61px 'Avenir Next',Arial,sans-serif;letter-spacing:-2px;color:#117cbb;margin-bottom:5px}
+.statLine{border-block:1.5px solid #d9ebf1;padding-block:10px;line-height:30px;color:var(--soft);font-size:19px}
+.statLine span{width:43%}
+.statLine b{font:800 27px Arial;color:var(--ink)}
+.statLine:after{content:'';order:1;width:1.5px;background:#d9ebf1;height:26px}
+.statLine span+span{order:2}
+.chargeHead{justify-content:flex-start;gap:7px;line-height:28px;margin:15px 0 4px;font-size:20px}
+.chargeHead svg{fill:#ffd059}
+#blockCharge{margin-left:auto;display:flex;gap:6px}
+#blockCharge b{width:36px;height:15px;border-radius:6px;background:#d9e9f0;box-shadow:0 2px 3px #94acbd30 inset}
+#blockCharge b.on{background:linear-gradient(#ffdb67,#ffad2f);box-shadow:0 2px #db8717}
+.starHint{font-size:17px;line-height:25px;color:var(--soft)}
+.nextPanel{margin-top:22px;padding:15px 20px 17px}
+#blockNext{display:block;width:100%;margin-top:11px}
+#boardWrap{position:absolute;top:32px;left:482px;padding:10px;background:white;border-radius:31px;isolation:isolate}
+#blockBoard{display:block;width:450px;height:720px;border-radius:18px;box-shadow:0 0 0 2px #c4e8f5}
+#blockSheet{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:382px;text-align:center;
+ background:#fffffff7;border:3px solid white;border-radius:27px;box-shadow:0 10px 36px #1647762b;padding:28px 27px 31px}
+#blockSheet h2{display:block;font-size:34px;line-height:48px;font-weight:900;letter-spacing:2px}
+#sheetDetail{font-size:19px;line-height:1.6;color:var(--soft);margin:8px -7px 20px;white-space:pre-line}
+#sheetButtons{display:grid;gap:17px}
+#sheetButtons button{font-size:23px;color:#166593;height:59px;background:#e6f6fd;box-shadow:0 4px 0 #c3e5ee;width:100%}
+#sheetButtons button:first-child{color:white;background:linear-gradient(#25bfc2,#079fae);text-shadow:0 1px #008497;box-shadow:0 5px 0 #067f94}
+#sheetButtons button:first-child:hover{background:#0cb0b8}
+#sheetButtons i,#sheetButtons svg{width:27px;height:27px}
+#blockSheet[data-state=ready]{top:46.5%}
+#blockSheet[data-state=count]{width:260px;padding:14px}
+#blockSheet[data-state=count] h2{font:900 76px/1.3 'Avenir Next',Arial,sans-serif;color:var(--aqua)}
+#blockSheet[data-state=count] #sheetDetail{margin:0 0 8px}
+#blockSheet[data-state=help] #sheetDetail{text-align:left;font-size:19px;line-height:1.68}
+#blockNotice{position:absolute;top:40%;left:50%;translate:-50% -50%;padding:13px 22px;background:#104367e8;color:white;font-size:24px;border-radius:18px;white-space:nowrap;pointer-events:none;animation:burstUp .92s both}
+@keyframes burstUp{0%{opacity:0;transform:translateY(16px) scale(.8)}17%,65%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-24px)}}
+.blockCoach{padding:20px}
+.camHead{height:42px;margin-bottom:13px}
+#blocks #blockCamera,#blocks #blockCenter{border-radius:14px;font-size:18px;color:#00777e;background:#d2f6ef;padding:9px 14px}
+#blocks #blockCamera:hover,#blocks #blockCenter:hover{background:#a4efea}
+.coachWindow{overflow:hidden;position:relative;border-radius:18px;background:#e7f6ff}
+.coachWindow canvas{display:block;width:100%;height:200px;object-fit:cover}
+#blockGauge,#blockMeter{position:absolute;bottom:10px;left:10%;width:80%;height:7px;background:#092c4e9e;border-radius:10px}
+#blockGauge:before{content:'';position:absolute;width:28%;background:#fff7;height:100%;left:36%;border-radius:10px}
+#blockGauge b{position:absolute;width:14px;height:14px;transform:translate(-50%,-25%);border:2px solid #fff;background:#20e9df;border-radius:100%}
+#blockMeter{bottom:26px;height:9px;background:linear-gradient(90deg,#ffcf48 var(--p),#092c4ea0 var(--p))}
+.poseHint{justify-content:center;gap:10px;min-height:57px;font-size:18px;color:var(--soft)}
+#blocks #blockCenter{font-size:16px;padding:5px 11px}
+.gestureList{display:grid;gap:5px;border-top:1.5px solid #d9ebf1;padding-top:12px}
+.gestureList>div{justify-content:flex-start;gap:12px;padding-inline:11px;height:48px;border-radius:14px;font-size:19px}
+.gestureList i,.gestureList svg{width:24px;height:24px;color:var(--blue)}
+.gestureList b{margin-left:auto;color:#1374ad}
+.gestureList>div.highlight{background:#d9f6f3}
+.gestureList>div.highlight :is(b,svg){color:#00898e}
+.blockPad{position:absolute;top:667px;left:114px;right:114px;display:flex;justify-content:space-between}
+.blockPad>div{width:326px}
+#blocks .blockPad button{height:88px;flex:1;background:#fffffffa;box-shadow:0 6px 0 #afd8e4,0 9px 16px #43828e29;border:2px solid white;border-radius:24px;flex-direction:column;gap:4px}
+#blocks .blockPad button.pressing{box-shadow:0 2px 0 #7cc4d5;background:#dbfcff}
+#blocks .blockPad button[data-op=drop]{background:#13b4bb;color:white;box-shadow:0 6px #069399;border-color:#39cacc}
+.blockPad svg,.blockPad i{width:32px;height:32px}
+.blockPad>div:first-child svg{width:39px;height:39px}
+.blockPad kbd{font:700 17px/21px "PingFang SC",sans-serif}
+#blocks .blockPad button:disabled{color:#62869e}
+#blocks .blockPad [data-op=drop]:disabled{background:#55b9bf;border-color:#82d4ce}
+#blockSensitivity{display:flex;align-items:center;gap:7px;font-size:17px;color:var(--soft);margin:2px 0 12px}
+#blocks #blockSensitivity button{font-size:17px;line-height:35px;background:#e7f3f8;border-radius:11px;flex:1}
+#blocks #blockSensitivity button[aria-pressed=true]{background:#0c8896;color:#fff}
+#blocks.withCamera .gestureList>div{height:39px}
+#blocks.withCamera .gestureList{gap:3px;padding-top:8px}
+#blocks.withCamera .poseHint{min-height:52px}
+#blocks .blockPad button.pressing{background:#97ede8;border-color:#0eb0b4}
+#blocks .blockPad button[data-op=drop].pressing{background:#057480;border-color:#fff}

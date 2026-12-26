@@ -1,0 +1,52 @@
+/* Lobby and game selection */
+#tools.inLobby{top:26px;right:31px;gap:14px}
+#tools.inLobby .utility{height:54px;min-width:56px;padding:0 14px;font-size:22px;background:#071832db;border-color:#a5dbffc4}
+#tools.inLobby #settings{gap:10px;padding:0 19px;color:#e1f9ff}
+#tools.inLobby svg{width:27px;height:27px}
+#settings:hover i{transform:rotate(45deg)}
+#settings i{transition:transform .35s}
+.main-menu{top:432px;left:159px;width:385px;gap:18px}
+#currentGame{display:flex;align-items:center;justify-content:center;gap:17px;color:#ddfaff;letter-spacing:5px;font-size:24px;text-shadow:0 0 8px #008aec,0 3px 5px #010d23}
+#currentGame:before,#currentGame:after{content:'';width:75px;height:2px;background:linear-gradient(90deg,transparent,#60cfff 90%,white);box-shadow:0 1px 12px #36baff88}
+#currentGame:after{transform:rotate(180deg)}
+#gameSettings{z-index:3;background:#020917b8;backdrop-filter:blur(10px)}
+#gameSettings article{width:1210px;padding:35px 42px 40px;border:1px solid #76caf1;box-shadow:inset 0 0 44px #235ea14a;background:linear-gradient(117deg,#0d3152fa,#040e22fb 87%)}
+#gameSettings h1{font-size:34px}
+#gameSettings h2{font-size:23px;font-style:normal;letter-spacing:2px;margin:29px 0 16px;color:#b9ddfb}
+#gameSettings .row i,#gameSettings .row i svg{width:35px;height:35px}
+#gameSettings .row{padding-bottom:22px;border-bottom:1px solid #4470948c}
+#settingsClose{height:48px;min-width:48px;padding:0}
+#gameList,.options{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#gameList{grid-template-columns:repeat(3,1fr);max-height:386px;overflow:auto;touch-action:pan-y}
+#gameList button{display:block;overflow:hidden;text-align:left;border-radius:13px;border:2px solid #395678;background:#071d34;touch-action:pan-y;isolation:isolate}
+#gameList button[aria-pressed=true]{border-color:#62eeff;background:linear-gradient(105deg,#104c71,#06243c)}
+#gameList button[aria-pressed=true]:after{content:'当前游戏';position:absolute;top:13px;left:13px;border-radius:5px;color:#02213b;font-size:17px;line-height:32px;padding:0 12px;background:#7ff8ff;box-shadow:0 2px 8px #00385c38}
+#gameList button:hover{border-color:#b9f7ff;filter:brightness(1.12)}
+#gameList .gameArt{height:191px;background-size:cover;overflow:hidden}
+#gameList [data-id=mecha] .gameArt{background-size:203%;background-position:100% 26%}
+.gameArt canvas{width:100%;height:100%}
+#gameList strong,#gameList small{display:block;margin-left:24px;letter-spacing:1px}
+#gameList strong{font-size:29px;margin-top:15px}
+#gameList small{font-size:18px;margin-top:5px;color:#b3ceea;margin-bottom:19px}
+.options{margin-top:27px}
+.options button{height:65px;border:1px solid #446b8b99;border-radius:8px;justify-content:flex-start;gap:12px;padding-inline:21px;background:#0a2440;font-size:21px;color:#d7eeff}
+.options button:disabled{opacity:.5;cursor:default}
+.options i,.options svg{width:24px}
+.options span{margin-left:auto;border-radius:18px;background:#2c4763;color:#e1edf5;font-size:17px;display:flex;align-items:center;gap:7px;padding:4px 7px;min-width:62px;justify-content:center;flex-direction:row-reverse}
+.options span:after{display:block;content:'';width:19px;height:19px;border-radius:100%;background:white}
+.options [aria-pressed=true] span{background:#49dbe6;flex-direction:row;color:#052343}
+#toast{z-index:8}
+/* The same menu stays in place against the brighter puzzle and racing covers. */
+#mainView:is([data-selected=blocks],[data-selected=race]) #tools.inLobby button{
+  background:#fffffff0;color:#18547d;border:2px solid white;border-radius:18px;
+  box-shadow:0 4px 0 #247aae52,0 8px 14px #217abb27
+}
+:is([data-selected=blocks],[data-selected=race]) .main-menu{top:463px;left:171px;gap:21px}
+:is([data-selected=blocks],[data-selected=race]) #currentGame{font-size:26px;color:#155985;text-shadow:1px 2px #fff}
+:is([data-selected=blocks],[data-selected=race]) #currentGame:before,:is([data-selected=blocks],[data-selected=race]) #currentGame:after{background:linear-gradient(90deg,transparent,#3686b0)}
+:is([data-selected=blocks],[data-selected=race]) .main-menu button{border-radius:26px;clip-path:none;overflow:hidden;box-shadow:0 6px #1688ac,0 10px 24px #1486ad40}
+:is([data-selected=blocks],[data-selected=race]) .main-menu button:before{clip-path:none;border-radius:26px}
+:is([data-selected=blocks],[data-selected=race]) .main-menu .gold{color:#804012;background:#fff;box-shadow:0 6px #e3892a,0 9px 14px #88501933}
+:is([data-selected=blocks],[data-selected=race]) .main-menu .gold:before{background:linear-gradient(#ffed7d,#ffbc2d);border:0}
+:is([data-selected=blocks],[data-selected=race]) .main-menu .steel{background:#fff;color:#0f6385;text-shadow:none}
+:is([data-selected=blocks],[data-selected=race]) .main-menu .steel:before{background:linear-gradient(white,#ebfcff);box-shadow:none}
