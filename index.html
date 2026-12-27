@@ -27,7 +27,7 @@
     </div>
   </section>
   <section id="select" hidden aria-label="战前整备">
-    <header><button id="back" class="utility" aria-label="返回主菜单" data-icon="back"></button><h1>战前整备</h1><span class="ticks"></span></header>
+    <header><button id="back" class="utility" aria-label="返回主菜单" data-icon="back"></button><h1>战前整备</h1><span class="ticks"></span><button id="viewSelect" class="viewMode" aria-pressed="false" aria-keyshortcuts="V" title="切换第一人称视角（V）"><i data-icon="focus"></i>第一人称<span></span><kbd>V</kbd></button></header>
     <div class="versus">VS</div>
     <div class="rules"><b>01:00</b> 破甲战 <span>›</span> 不限时决胜</div>
     <div class="pick" id="mechPick">
@@ -62,6 +62,7 @@
   </section>
   <section id="fight" hidden aria-label="战斗">
     <div id="actions"></div>
+    <button id="viewFight" class="viewMode" aria-pressed="false" aria-keyshortcuts="V" title="切换第一人称视角（V）"><i data-icon="focus"></i>第一人称<span></span><kbd>V</kbd></button>
     <span class="speech" id="radio" role="status"></span>
     <button id="range" aria-label="切换近战与远程"><span id="stance">远程</span><span class="pair">⇆</span><span id="change">近战</span><kbd>X</kbd></button>
     <button class="utility" id="pause" aria-label="暂停" data-icon="pause"></button>
@@ -272,10 +273,11 @@
 </main>
 <div id="rotate">横屏体验更佳</div>
 <script src="vendor/three.min.js"></script>
+<script src="src/modelData.js"></script><script src="src/blenderActors.js"></script>
 <script src="src/hero3d.js"></script><script src="src/monster3d.js"></script><script src="src/scenery.js"></script><script src="src/rigs.js"></script>
 <script src="src/hero.js"></script><script src="src/monsters.js"></script>
 <script src="src/sound.js"></script><script src="src/motion.js"></script>
-<script src="src/follow.js"></script><script src="src/battle.js"></script><script src="src/duel.js"></script><script src="src/spectacle.js"></script><script src="src/beastfx.js"></script><script src="src/arsenal.js"></script><script src="src/render.js"></script><script src="src/hud.js"></script><script src="src/orbit.js"></script><script src="src/icons.js"></script><script src="src/finish.js"></script><script src="src/showcase.js"></script><script src="src/finisher.js"></script><script src="src/coach.js"></script><script src="src/lines.js"></script><script src="src/dialogue.js"></script>
+<script src="src/follow.js"></script><script src="src/battle.js"></script><script src="src/duel.js"></script><script src="src/spectacle.js"></script><script src="src/beastfx.js"></script><script src="src/arsenal.js"></script><script src="src/cockpit.js"></script><script src="src/render.js"></script><script src="src/hud.js"></script><script src="src/orbit.js"></script><script src="src/icons.js"></script><script src="src/finish.js"></script><script src="src/showcase.js"></script><script src="src/finisher.js"></script><script src="src/coach.js"></script><script src="src/lines.js"></script><script src="src/dialogue.js"></script>
 <script src="src/arcade.js"></script>
 <script src="src/ui.js"></script>
 <script src="src/blockEngine.js"></script>
@@ -286,6 +288,7 @@
 <script src="src/blocks.js"></script>
 <script src="src/raceEngine.js"></script>
 <script src="src/raceMotion.js"></script>
+<script src="src/raceModels.js"></script>
 <script src="src/raceRunners.js"></script>
 <script src="src/raceArt.js"></script>
 <script src="src/race.js"></script>

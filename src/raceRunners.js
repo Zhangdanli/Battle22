@@ -222,19 +222,24 @@
 
     g.save();g.translate(x,y);g.scale(height/200,height/200);
     g.lineCap=g.lineJoin='round';
-    if(front&&fox)tail();
-    const shoes=sides.map(leg);
-    streamers();
-    for(const s of sides)arm(s);
-    shirt();
-    if(!front&&fox)tail();
-    for(const {s,fx,fy,angle,kick} of shoes){
-      at(fx*s,fy,angle*s,s*(.96+.06*kick));
-      shoe(kick);
-      g.restore();
+    if(!window.RaceModels?.draw(g,i,0,0,200,phase,{jump,duck,hit,front})){
+      drawFlat();
     }
-    if(!front&&!fox)tail();
-    collar();head();
+    function drawFlat(){
+      if(front&&fox)tail();
+      const shoes=sides.map(leg);
+      streamers();
+      for(const s of sides)arm(s);
+      shirt();
+      if(!front&&fox)tail();
+      for(const {s,fx,fy,angle,kick} of shoes){
+        at(fx*s,fy,angle*s,s*(.96+.06*kick));
+        shoe(kick);
+        g.restore();
+      }
+      if(!front&&!fox)tail();
+      collar();head();
+    }
     if(hit>0){
       for(let k=0;k<3;k++){
         const a=k*2.094+phase;

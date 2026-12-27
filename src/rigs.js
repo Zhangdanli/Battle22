@@ -65,9 +65,9 @@ const Rigs=(()=>{
   function finishMetal(root){
     const surfaces=new Set();
     root.traverse(part=>{
-      if(!part.isMesh||!part.material.isMeshStandardMaterial)return;
+      if(!part.isMesh)return;
       part.castShadow=true;part.receiveShadow=true;
-      surfaces.add(part.material)
+      for(const m of [].concat(part.material))if(m?.isMeshStandardMaterial)surfaces.add(m)
     });
     for(const mat of surfaces){
       mat.onBeforeCompile=shader=>{
@@ -130,8 +130,8 @@ const Rigs=(()=>{
     warm=lamp(0xff8840,2.4,5,.8,-3.8);
     scene.add(new T.HemisphereLight(0xd6eaff,0x758cb6,scene.environment?.66:1.6));
     flash=new T.PointLight(0x56e6ff,0,560);scene.add(flash);
-    canvas.addEventListener('webglcontextlost',()=>{failed=true});
-    canvas.addEventListener('webglcontextrestored',()=>{failed=false})
+    canvas.addEventListener('webglcontextlost',()=>{failed=true;syncView(false)});
+    canvas.addEventListener('webglcontextrestored',()=>{failed=false;syncView(true)})
   }
   function socket(obj){
     const pt=obj.getWorldPosition(new T.Vector3()).project(camera);
@@ -140,7 +140,9 @@ const Rigs=(()=>{
   function getRig(pool,kind,make){
     if(!pool[kind]){
       const model=make(kind);
-      fuseRigid(model.root);finishMetal(model.root);
+      const index=pool===suits?kind:6+kind;
+      if(!window.BlenderActors?.attach(model,index))fuseRigid(model.root);
+      finishMetal(model.root);
       pool[kind]=model;
       scene.add(model.root)
     }
@@ -155,6 +157,7 @@ const Rigs=(()=>{
   function frame(cam){
     if(!setup){
       try{init()}catch(err){failed=true;console.warn('3D rendering unavailable',err)}
+      syncView(!failed)
     }
     if(failed)return false;
     const {yaw=0,elevation=0,zoom=0,slide=0}=cam||{};
@@ -163,11 +166,16 @@ const Rigs=(()=>{
     camera.lookAt(720+slide,405,0);camera.updateMatrixWorld();
     return true
   }
+  function cockpit(ctx,b,h,m,t){
+    const suit=getRig(suits,h.pose.kind,window.createHero3D);
+    const drake=getRig(drakes,m.pose.kind,window.createMonster3D);
+    Cockpit.draw(ctx,b,h,m,t,renderer,scene.environment,suit,drake,slow)
+  }
   function draw(ctx,h,m,cam){
     if(!setup&&!frame(cam)||failed)return false;
     const quality=slow?1:Math.min(1.4,Math.max(1,ctx.canvas.width/1440));
     const w=Math.round(1440*quality);
-    if(renderer.domElement.width!==w)renderer.setSize(w,Math.round(810*quality),false);
+    if(renderer.domElement.width!==w||renderer.domElement.height!==Math.round(810*quality))renderer.setSize(w,Math.round(810*quality),false);
     const suit=getRig(suits,h.pose.kind,window.createHero3D);
     const drake=getRig(drakes,m.pose.kind,window.createMonster3D);
     for(const [actor,data] of [[suit,h],[drake,m]]){
@@ -211,5 +219,5 @@ const Rigs=(()=>{
     ctx.drawImage(renderer.domElement,0,0,1440,810);
     return true
   }
-  return {draw,frame,project,screen,get active(){return setup&&!failed},get stats(){return renderer?.info.render}}
+  return {draw,cockpit,frame,project,screen,get active(){return setup&&!failed},get stats(){return renderer?.info.render}}
 })();

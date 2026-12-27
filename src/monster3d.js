@@ -13,6 +13,7 @@
       core=new T.MeshBasicMaterial({color:[0xffc8ff,0xdaffff,0xffe276,0xfaffff,0xd6faff,0xffc636][kind]}),
       eye=new T.MeshBasicMaterial({color:[0xff333b,0xffbd0b,0xffd721,0x75faff,0x45fcff,0xff3300][kind]});
     const sides=[-1,1], pi=Math.PI;
+    spark.name='plasma';
     // Preserve the saturated plasma highlights through the arena's filmic pass.
     for(const m of [core,spark,eye])m.toneMapped=false;
     function joint(parent,x=0,y=0,z=0) {
@@ -730,9 +731,9 @@
         for(const {s,wing,fan,feathers} of wings){
           const far=s<0;
           const sweep=.36*load-.55*gust-.58*dive+.32*spread+.24*returning;
-          wing.rotation.z=(far?.74:-.16)+.22*beat-.21*l+.07*w-.26*d+sweep+.13*idle*beat-.23*s*stagger;
-          wing.rotation.x=s*(.33+.34*b+.12*j+.18*f+.36*gust-.33*dive-.21*load+.25*spread);
-          wing.rotation.y=(far?.46:-.03)+s*(.36*dive-.23*spread+.21*flinch);
+          wing.rotation.z=(far?.87:.017)+.22*beat-.21*l+.07*w-.26*d+sweep+.13*idle*beat-.23*s*stagger;
+          wing.rotation.x=s*(.18+.19*b+.12*j+.18*f+.36*gust-.33*dive-.21*load+.25*spread);
+          wing.rotation.y=(far?.46:.1)+s*(.36*dive-.23*spread+.21*flinch);
           fan.rotation.z=(far?.02:.13)+.15*Math.cos(t*4.35-.8)-.20*l-.26*d
             +.18*load-.23*gust-.29*dive+.19*spread+.23*returning+.22*s*flinch;
           feathers.forEach((feather,i)=>{

@@ -874,15 +874,15 @@
           pupil.position.set(3*Math.sin(2*t),1+2*Math.cos(t),38);
           if(w)pupil.position.lerp(V(8*Math.cos(spin),1+7*Math.sin(spin),40),w);
           cables.forEach(({chain,claw},i)=>{
-            const origin=V(-8,shoulders.position.y+55+10*w,-51);
+            const origin=V(i%2?19:-25,shoulders.position.y+(i<2?68:39)+10*w,-45);
             const high=i<2, sign=i%2?1:-1;
-            const base=[2.89,1.19,-2.1,-1.47][i];
-            const curl=[-.49,.46,-.29,.33][i];
+            const base=[2.94,.18,-2.55,-.62][i];
+            const curl=[-.31,.31,-.275,.275][i];
             const push=.47*shotArm+.31*charge;
             let dx,dy,dz;
             for(let j=0;j<chain.length;j++){
               const joint=chain[j];
-              let a=base+curl*j+(high?sign:-sign)*push*Math.sin(j*.53)+.17*Math.sin(t*3.13+i*1.65+j*.52);
+              let a=base+curl*j+(high?sign:-sign)*push*Math.sin(j*.53)+.055*Math.sin(t*3.13+i*1.65+j*.52);
               dz=.26*Math.cos(t*1.34+i+j*.44);
               if(w){
                 // A travelling bend rolls out from the spine to each claw.
@@ -1348,6 +1348,6 @@
       visor.scale.set(54+shotArm*18,12+energy*5,1);
     }
     update();
-    return {root,update,head:helm,muzzle,aux,feet:legs.map(l=>l.foot),get fist(){return sockets[currentHand]}};
+    return {root,update,secondBlade,viewParts:{arm,cannon,sleeve,glove,barrel},head:helm,muzzle,aux,feet:legs.map(l=>l.foot),get fist(){return sockets[currentHand]}};
   };
 })();

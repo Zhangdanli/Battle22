@@ -1,4 +1,4 @@
-// Playwright + Chrome: node tests/mechaControls.mjs [--offline]
+// Playwright + Chrome: node tests/mechaControls.mjs [--offline] [--cockpit]
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -15,12 +15,26 @@ try{
   // Skip the countdown and keep enemy attacks out of these input checks.
   const ready=()=>page.evaluate(()=>{match.t=0;match.next=99});
   await tap('play');
+  const cockpit=process.argv.includes('--cockpit');
+  if(cockpit){
+    await page.waitForFunction(()=>Rigs.active);
+    await tap('viewSelect');
+    assert.equal(await page.getAttribute('#viewSelect','aria-pressed'),'true');
+  }
   await tap('launch');
+  if(cockpit){
+    await page.evaluate(()=>{window.originalMatch=match});
+    await tap('viewFight');
+    assert.equal(await page.getAttribute('#viewFight','aria-pressed'),'false');
+    await key('v');
+    assert.equal(await page.getAttribute('#viewFight','aria-pressed'),'true');
+    assert.ok(await page.evaluate(()=>match===window.originalMatch));
+  }
   // Check the real hit targets, including the space reserved for the camera.
   async function checkLayout(width,height){
     await page.setViewportSize({width,height});
     await page.waitForFunction(()=>Math.abs(document.getElementById('fight').getBoundingClientRect().height-innerHeight)<1);
-    const boxes=await page.evaluate(()=>[...document.querySelectorAll('.skill,#range,#sensor:not([hidden])')].map(el=>{
+    const boxes=await page.evaluate(()=>[...document.querySelectorAll('.skill,#range,#viewFight:not([hidden]),#sensor:not([hidden])')].map(el=>{
       const r=el.getBoundingClientRect();
       const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
       return {id:el.id,hit:el.contains(hit),...r.toJSON()};
@@ -28,7 +42,7 @@ try{
     for(const a of boxes){
       assert.ok(a.left>=0&&a.top>=0&&a.right<=width&&a.bottom<=height,a.id+' outside screen');
       if(a.id!=='sensor'){
-        assert.ok(a.hit&&a.width>=48&&a.height>=48,a.id+' touch target');
+        assert.ok(a.hit&&a.width>=48&&a.height>=48,a.id+' touch target '+JSON.stringify(a));
         const left=['shield','jump','dash','range'].includes(a.id);
         assert.ok(left?a.right<width/4:a.left>width*3/4,a.id+' on wrong side');
       }
@@ -100,6 +114,10 @@ try{
   await key('p');
   await tap('retreat');
   assert.equal(await page.locator('#select').evaluate(el=>el.offsetHeight),810);
+  if(cockpit){
+    await page.reload();await tap('play');
+    assert.equal(await page.getAttribute('#viewSelect','aria-pressed'),'true');
+  }
   assert.deepEqual(errors,[]);
   console.log(file,'OK: two-finger attack and jump, hold, release, cancel, range, simulated motion and keyboard');
 }finally{await browser.close()}

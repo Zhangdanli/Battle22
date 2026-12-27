@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+  focus:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 10v4m-2-2h4',
   settings:'M9.6 2h4.8l.6 2.6 2.1 1.2 2.5-.7 2.3 4.1-1.9 1.9v2l1.9 1.9-2.3 4-2.6-.7-2 1.1-.6 2.6H9.6L9 19.4l-2-1.1-2.6.7-2.3-4L4 13.1v-2L2.1 9.2l2.3-4.1 2.5.7 2.1-1.2z M15.4 12a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 1 1 6.8 0',
   music:'M9 17V5l12-2v12M9 9l12-2M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',
   cup:'M6 3h12v5q0 7-6 7T6 8zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v5m-5 1h10',
@@ -244,6 +245,23 @@ try{
     const i=saved?.[prop];if(Number.isInteger(i)&&i>=0&&i<set.length)pick[prop]=i;
   }
 }catch{}
+let firstPerson=false;
+try{firstPerson=localStorage.getItem('tutu-cockpit')==='1'}catch{}
+function syncView(available=true){
+  for(const button of [$('viewSelect'),$('viewFight')]){
+    button.hidden=!available;
+    button.setAttribute('aria-pressed',String(firstPerson));
+  }
+}
+function changeView(){
+  if(!Rigs.active){toast('第一人称需要 WebGL 2 支持');return}
+  firstPerson=!firstPerson;
+  try{localStorage.setItem('tutu-cockpit',firstPerson?'1':'0')}catch{}
+  dirty=true;syncView();
+  if(which==='select')toast(firstPerson?'出击后进入第一人称 · 自动锁定巨兽':'出击后使用侧视视角');
+}
+$('viewSelect').onclick=$('viewFight').onclick=changeView;
+syncView();
 const buttons={},bindings={};
 for(const [k,[name,key,pose,detail,tone]] of Object.entries(actions)){
   const b=selectButton('actions','',()=>{});
@@ -435,6 +453,9 @@ function mechKeyDown(e){
   }
   if(camera&&which!=='result'&&code==='KeyF'){toggleFollow();return}
   if(camera&&which!=='result'&&code==='KeyC'&&Follow.enabled){resetCenter();return}
+  if(code==='KeyV'&&!paused&&(which==='fight'||which==='select')){
+    e.preventDefault();changeView();return
+  }
   if(code==='KeyX'){switchDistance();return}
   if(code.startsWith('Arrow')){arrows.add(code);return}
   const k=bindings[code];

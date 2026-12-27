@@ -112,7 +112,7 @@ let rehearsal=null,arrival=-100;
 function tryMove(t,k,side,direction){
   rehearsal={t,k,side,direction};
 }
-function figures(t,b){
+function figures(t,b,pilot=false){
   const sel=!b, demo=sel&&rehearsal, since=demo?t-demo.t:99;
   const age=b?b.age:k=>demo&&demo.k===k?since:100;
   const hit=b?clamp(1-(b.t-b.hurt)/.38):0,hurt=b?clamp(1-(b.t-b.lastHit)/.21):0;
@@ -153,12 +153,16 @@ function figures(t,b){
   if(sel)pose.step=(live?.step||0)*sync;
   const mPose={time:t,combat:!sel,key:a?.key,lockX:a?.lockX,solved:!!a?.solved,ultTime:ult,hitAge:b?b.t-b.lastHit:99,impactTime:a?-left:99,kind:pick.foe,wind,fire,hit:hurt,rage:b?.rage?1:0,sad:b?.win?clamp(b.wrap*2):0,
     lunge,leap,smash,step:sel?0:Math.abs(Math.cos(1.56*t+1.43))*.63,phase:Math.min(b?.phase||0,2),attack:a?.motion};
-  if(b?.rage)glow(bossX,397,284,241,'#ff3c1735');
+  if(!pilot&&b?.rage)glow(bossX,397,284,241,'#ff3c1735');
   const hyaw=sel?Orbit.angle(true,t):.075*Math.sin(2*t);
   const myaw=sel?Orbit.angle(false,t):.09*Math.sin(1.57*t);
   const hs=1.21,ms=sel?1.13:1.12;
   const h={x,y,sc:hs,face,yaw:hyaw,pose};
   const m={x:bossX,y:bossY,face,sc:ms,yaw:myaw,pose:mPose};
+  if(pilot){
+    Rigs.cockpit(c,b,h,m,t);
+    return
+  }
   const cam=sel?null:DuelView.compose(b,t,h,m);
   DuelView.plate(cam);
   if(cam)DuelView.grade(cam);
@@ -433,6 +437,9 @@ function render(which,b,t){
   c.save();
   // Keep the 1440 × 810 combat world centred without stretching its projection.
   const offsetY=(viewHeight-810)/2;
+  if(firstPerson&&!b.demo&&Rigs.frame()){
+    figures(t,b,true);c.restore();hud(b,offsetY,true);return
+  }
   c.translate(720,380+offsetY);c.scale(1.12,1.12);c.translate(-720,-366);
   if(b.shake&&!reduced)c.translate((noise(t)-.5)*b.shake,(noise(t+10)-.5)*b.shake);
 

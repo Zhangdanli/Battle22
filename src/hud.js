@@ -1,6 +1,6 @@
 'use strict';
 // Draw in screen space after the combat camera has been restored.
-function hud(b,offsetY=0){
+function hud(b,offsetY=0,pilot=false){
   const t=b.t,a=b.attack;
   const phaseColor=b.duel?'#ffe17c':'#b8ecff';
   const alarm=a&&!a.fired;
@@ -95,7 +95,7 @@ function hud(b,offsetY=0){
     label(b.duel?'不限时决胜':phaseNames[b.phase]+'阶段',720,334,54,phaseColor,'center',true,6);c.restore()
   }
   if(b.close&&b.age('punch')<.59){
-    const x=clamp(720+(b.pos.x-720)*1.12,68,1372);
+    const x=pilot?720:clamp(720+(b.pos.x-720)*1.12,68,1372);
     label(punches[b.tech],x,594,25,'#ffd580','center',true,5)
   }
   if(t<.66){
